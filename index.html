@@ -1,11 +1,197 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Franz Beltran Mercado · IA para todos</title>
+  <meta name="description" content="Franz Beltran Mercado. Docente en la Universidad Católica Boliviana. Divulgo IA aplicada al día a día y creo herramientas sencillas para docentes.">
+  <link rel="icon" href="assets/isotipo-color.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;1,400&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --grafito: #141413; --crema: #FAF9F5; --gris-claro: #E8E6DC;
+      --gris-medio: #B0AEA5; --gris-texto: #5E5D59;
+      --naranja: #D97757; --azul: #6A9BCC; --verde: #788C5D;
+
+      --bg: var(--crema); --ink: var(--grafito); --soft: var(--gris-texto);
+      --surface: var(--gris-claro); --line: #D6D3C7;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--grafito); --ink: var(--crema); --soft: var(--gris-medio);
+        --surface: #22221F; --line: #3A3935;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font: 18px/1.65 "Lora", Georgia, serif;
+    }
+    h1, h2, h3, .sans { font-family: "Poppins", Arial, sans-serif; }
+    h1, h2, h3 { line-height: 1.2; margin: 0; }
+    a { color: var(--ink); text-decoration-color: var(--naranja); text-underline-offset: 3px; text-decoration-thickness: 2px; }
+    @media (prefers-color-scheme: dark) { a { color: var(--naranja); } }
+
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+    /* Encabezado */
+    header { padding: 28px 0; }
+    header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .logo { height: 40px; display: block; }
+    .logo.oscuro { display: none; }
+    @media (prefers-color-scheme: dark) { .logo.claro { display: none; } .logo.oscuro { display: block; } }
+    nav { display: flex; gap: 20px; font: 500 15px "Poppins", Arial, sans-serif; }
+    nav a { text-decoration: none; color: var(--soft); }
+    nav a:hover { color: var(--ink); }
+
+    /* Presentación */
+    .hero { padding: 72px 0 88px; }
+    .eyebrow { font: 500 15px "Poppins", Arial, sans-serif; color: var(--soft); letter-spacing: .02em; margin: 0 0 16px; }
+    .hero h1 { font-size: clamp(40px, 7vw, 64px); font-weight: 700; max-width: 14ch; }
+    .raya { width: 64px; height: 3px; background: var(--naranja); border: 0; margin: 28px 0; }
+    .hero .lead { font-style: italic; font-size: clamp(20px, 2.6vw, 24px); max-width: 34ch; margin: 0 0 36px; }
+    .acciones { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 999px;
+      font: 600 16px "Poppins", Arial, sans-serif; text-decoration: none;
+      border: 2px solid var(--ink); color: var(--ink);
+    }
+    .btn.primario { background: var(--naranja); border-color: var(--naranja); color: var(--grafito); }
+    .btn:hover { transform: translateY(-1px); }
+
+    /* Secciones */
+    section { padding: 72px 0; border-top: 1px solid var(--line); }
+    section h2 { font-size: 32px; font-weight: 700; margin-bottom: 8px; }
+    .intro { color: var(--soft); margin: 0 0 40px; max-width: 60ch; }
+    .sobre { display: grid; grid-template-columns: 1fr 1.4fr; gap: 48px; }
+    .sobre p { margin: 0 0 16px; max-width: 60ch; }
+    @media (max-width: 720px) { .sobre { grid-template-columns: 1fr; gap: 16px; } nav { display: none; } }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .card { background: var(--surface); border-radius: 16px; padding: 28px; }
+    .card svg { width: 28px; height: 28px; stroke: var(--azul); fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 16px; }
+    .card h3 { font-size: 19px; font-weight: 600; margin-bottom: 8px; }
+    .card p { margin: 0; color: var(--soft); font-size: 16.5px; }
+
+    .lista { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; max-width: 64ch; }
+    .lista li { padding-left: 24px; position: relative; }
+    .lista li::before { content: "–"; position: absolute; left: 0; color: var(--azul); font-weight: 700; }
+
+    /* Cierre */
+    .cierre { background: var(--grafito); color: var(--crema); padding: 80px 0; border: 0; }
+    .cierre h2 { font-size: clamp(28px, 4vw, 38px); max-width: 22ch; }
+    .cierre h2 span { color: var(--naranja); }
+    .cierre p { color: var(--gris-medio); max-width: 56ch; margin: 16px 0 32px; }
+    .cierre .btn { border-color: var(--crema); color: var(--crema); }
+    .cierre .btn.primario { color: var(--grafito); border-color: var(--naranja); }
+
+    footer { background: var(--grafito); color: var(--gris-medio); padding: 0 0 40px; font-size: 15px; }
+    footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; border-top: 1px solid #3A3935; padding-top: 28px; }
+    footer img { height: 32px; display: block; }
+  </style>
 </head>
 <body>
-    <h1>SOY FRANZ BELTRAN MERCADO</h1>
+
+  <header>
+    <div class="wrap">
+      <a href="#" aria-label="Inicio">
+        <img class="logo claro" src="assets/lockup-color-transparente.svg" alt="IA para todos">
+        <img class="logo oscuro" src="assets/lockup-negativo-transparente.svg" alt="IA para todos">
+      </a>
+      <nav aria-label="Secciones">
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#que-hago">Qué hago</a>
+        <a href="#temas">Temas</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Docente · Divulgador de IA · Bolivia</p>
+        <h1>Franz Beltran Mercado</h1>
+        <hr class="raya">
+        <p class="lead">Te muestro cómo usar la inteligencia artificial en tu trabajo diario, con ejemplos concretos y sin promesas exageradas.</p>
+        <div class="acciones">
+          <a class="btn primario" href="https://franz-osvaldo.github.io/herramientas/">Ver mis herramientas</a>
+          <a class="btn" href="#contacto">Escríbeme</a>
+        </div>
+      </div>
+    </div>
+
+    <section id="sobre-mi">
+      <div class="wrap sobre">
+        <h2>Sobre mí</h2>
+        <div>
+          <p>Soy docente en la Universidad Católica Boliviana. Desde el aula veo cada día la misma pregunta: «¿esto de la IA para qué me sirve a mí?».</p>
+          <p>Para responderla creé <strong>IA para todos</strong>, un espacio donde explico la IA aplicada al día a día: qué puede hacer, qué no, y cómo pedírselo bien. Escribo para docentes y para cualquier persona curiosa, sin importar si sabe programar.</p>
+          <p>Mi forma de trabajar es simple: probar, documentar y compartir. Si una herramienta me ahorra tiempo, la convierto en algo que tú también puedas usar.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="que-hago">
+      <div class="wrap">
+        <h2>Qué hago</h2>
+        <p class="intro">Tres frentes, un mismo objetivo: que la IA sea útil y comprensible.</p>
+        <div class="grid">
+          <article class="card">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            <h3>Herramientas para docentes</h3>
+            <p>Aplicaciones web gratuitas y sencillas: un editor de preguntas en formato GIFT para Moodle, generadores de prompts para crear preguntas de opción múltiple y de verdadero o falso, y un editor Markdown.</p>
+          </article>
+          <article class="card">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg>
+            <h3>Cursos y talleres</h3>
+            <p>Formación práctica en ingeniería de prompts (cómo escribirle instrucciones claras a una IA) y en evaluación con IA, pensada para quienes enseñan.</p>
+          </article>
+          <article class="card">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="m17 10 5-3v10l-5-3"/></svg>
+            <h3>Divulgación</h3>
+            <p>Videos, publicaciones y charlas sobre IA aplicada. Una idea por pieza, explicada con calma y con un uso concreto al final.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="temas">
+      <div class="wrap">
+        <h2>Temas en los que trabajo</h2>
+        <p class="intro">Lo que estoy probando, enseñando o construyendo ahora mismo.</p>
+        <ul class="lista">
+          <li><strong>Ingeniería de prompts:</strong> cómo darle a una IA instrucciones que produzcan resultados útiles a la primera.</li>
+          <li><strong>Evaluación con IA:</strong> redactar buenas preguntas de opción múltiple y llevarlas a Moodle sin copiar y pegar a mano.</li>
+          <li><strong>Skills para asistentes de IA:</strong> instrucciones reutilizables para que la IA haga una tarea siempre de la misma forma.</li>
+          <li><strong>Animaciones educativas:</strong> explicaciones matemáticas animadas con Manim (una librería para crear videos de matemáticas con código).</li>
+          <li><strong>Publicar en la web:</strong> guías paso a paso para que un docente tenga su propio sitio en línea.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="cierre" id="contacto">
+      <div class="wrap">
+        <h2>¿Quieres llevar la IA a <span>tu aula</span>?</h2>
+        <p>Si te interesa un taller para tu institución o quieres comentarme una idea, escríbeme. Respondo con gusto.</p>
+        <div class="acciones">
+          <a class="btn primario" href="https://github.com/franz-osvaldo">Mi GitHub</a>
+          <a class="btn" href="https://franz-osvaldo.github.io/herramientas/">Herramientas</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Franz Beltran Mercado</span>
+      <img src="assets/lockup-negativo-transparente.svg" alt="IA para todos">
+    </div>
+  </footer>
+
 </body>
 </html>
